@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Activity, ArrowDown, ArrowUpRight, Check, Code2, LockKeyhole, Shield, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUpRight, LockKeyhole, Shield, ShieldCheck } from "lucide-react";
 import { useAuth } from "../context/AuthContext.jsx";
 
 export default function Login() {
@@ -39,34 +39,34 @@ export default function Login() {
 
       <div className="auth-layout">
         <section className="auth-story">
-          <div className="auth-live-pill"><span /> YOUR AI, WITH A SAFER WAY FORWARD</div>
-          <h1>{isRegister ? <>Build with<br /><em>confidence.</em></> : <>Let your agents<br />think <em>boldly.</em></>}</h1>
-          <p className="auth-story-copy">Put a thoughtful security layer between your AI and the actions that matter. Inspect requests, apply your rules, and keep a clear record of every decision.</p>
+          <div className="auth-story-kicker"><span>AG</span> SECURITY FOR AI RUNTIMES</div>
+          <div className="auth-story-main">
+            <h1>{isRegister ? <>Build with<br /><em>clear guardrails.</em></> : <>Keep every<br />agent action <em>accountable.</em></>}</h1>
+            <p className="auth-story-copy">Inspect prompts and proposed tool calls, apply policy before execution, and keep each gateway decision ready for review.</p>
+          </div>
 
-          <div className="auth-visual" aria-label="Illustration of an AI request being checked by AgentGuard">
-            <div className="auth-visual-top"><span><i /> LIVE REQUEST PATH</span><span className="auth-visual-id">AG / 001</span></div>
-            <div className="auth-flow">
-              <div className="auth-flow-node"><span className="auth-node-icon"><Sparkles size={16} /></span><span><strong>AI agent</strong><small>Request received</small></span></div>
-              <span className="auth-flow-line"><ArrowDown size={14} /></span>
-              <div className="auth-inspection"><div><span className="auth-inspection-icon"><ShieldCheck size={17} /></span><span><strong>AgentGuard check</strong><small>Policy · privacy · risk</small></span><span className="auth-pass"><Check size={13} /> CLEAR</span></div><div className="auth-signal"><i /><i /><i /><i /><i /><span>All checks complete</span></div></div>
-              <span className="auth-flow-line"><ArrowDown size={14} /></span>
-              <div className="auth-flow-node auth-provider-node"><span className="auth-provider-mark"><Activity size={15} /></span><span><strong>Your model</strong><small>Only approved requests pass</small></span><ArrowUpRight size={14} /></div>
+          <div className="auth-capabilities" aria-label="AgentGuard capabilities">
+            <div className="auth-capability">
+              <span className="auth-capability-index">01</span>
+              <span><strong>Inspect</strong><small>Prompts, responses, and tool requests</small></span>
             </div>
-            <div className="auth-visual-foot"><span>INPUT INSPECTED</span><span>POLICY APPLIED</span><span>DECISION RECORDED</span></div>
+            <div className="auth-capability">
+              <span className="auth-capability-index">02</span>
+              <span><strong>Enforce</strong><small>Allow, redact, block, or request review</small></span>
+            </div>
+            <div className="auth-capability">
+              <span className="auth-capability-index">03</span>
+              <span><strong>Explain</strong><small>Keep a record of the decision and evidence</small></span>
+            </div>
           </div>
 
-          <div className="auth-proof-row">
-            <div><ShieldCheck size={16} /><span><strong>Inspect</strong><small>Prompts & sensitive data</small></span></div>
-            <div><Activity size={16} /><span><strong>Control</strong><small>Policies & action checks</small></span></div>
-            <div><Code2 size={16} /><span><strong>Understand</strong><small>Evidence & audit history</small></span></div>
-          </div>
-          <p className="auth-disclaimer">Your agent runtime must honor gateway decisions. AgentGuard never executes approved tools for you.</p>
+          <p className="auth-disclaimer"><ShieldCheck size={15} /> AgentGuard returns decisions; your agent runtime remains responsible for enforcing them.</p>
         </section>
 
         <section className="auth-card">
-          <div className="auth-card-top"><span className="auth-card-kicker">{isRegister ? "A BETTER PLACE TO BUILD" : "GOOD TO SEE YOU AGAIN"}</span><span className="auth-card-spark"><Sparkles size={16} /></span></div>
-          <h2>{isRegister ? "Create your workspace" : "Welcome back"}</h2>
-          <p className="auth-subtitle">{isRegister ? "Start exploring safer AI workflows in just a moment." : "Sign in to your security workspace."}</p>
+          <div className="auth-card-top"><span className="auth-card-kicker">WORKSPACE ACCESS <span>/</span> {isRegister ? "NEW ACCOUNT" : "SIGN IN"}</span><LockKeyhole className="auth-card-mark" size={18} /></div>
+          <h2>{isRegister ? "Create an account" : "Welcome back"}</h2>
+          <p className="auth-subtitle">{isRegister ? "Set up your AgentGuard workspace." : "Sign in to continue to your security workspace."}</p>
           <form onSubmit={handleSubmit}>
             <label htmlFor="username">Username or email</label>
             <input id="username" value={username} onChange={(e) => setUsername(e.target.value)} minLength={3} maxLength={254} required autoComplete="username" placeholder="you or your username" />
@@ -80,7 +80,7 @@ export default function Login() {
           <div className="auth-card-foot"><LockKeyhole size={13} /><span>Your credentials are protected in transit.</span></div>
         </section>
       </div>
-      <footer className="auth-bottom"><span>AGENTGUARD AI <i /> BUILT FOR THE NEXT GENERATION OF AI</span><span>Keep the intelligence. Add the guardrails.</span></footer>
+      <footer className="auth-bottom"><span>AGENTGUARD AI <i /> SECURITY GATEWAY</span><span>Decisions stay visible. Enforcement stays with your runtime.</span></footer>
     </div>
   </main>;
 }

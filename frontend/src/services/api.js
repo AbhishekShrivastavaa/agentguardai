@@ -31,6 +31,7 @@ async function apiRequest(endpoint, options = {}) {
   if (!response.ok) {
     if (response.status === 401) {
       localStorage.removeItem("agentguard_token");
+      window.dispatchEvent(new Event("agentguard:session-expired"));
     }
 
     throw new Error(errorMessage(data, `Request failed: HTTP ${response.status}`));

@@ -30,7 +30,7 @@ def register(data: RegisterRequest, db: Session = Depends(get_db)):
     if not username:
         raise HTTPException(status_code=400, detail="Username is required")
 
-    if db.query(User).filter(User.username == username).first():
+    if db.query(User).filter(func.lower(User.username) == username.lower()).first():
         raise HTTPException(status_code=409, detail="Username already exists")
 
     if db.query(User).filter(User.email == email).first():

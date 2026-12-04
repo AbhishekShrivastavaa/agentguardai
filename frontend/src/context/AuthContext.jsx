@@ -22,6 +22,16 @@ export function AuthProvider({ children }) {
   });
 
   useEffect(() => {
+    function handleExpiredSession() {
+      logoutUser();
+      setUser(null);
+    }
+
+    window.addEventListener("agentguard:session-expired", handleExpiredSession);
+    return () => window.removeEventListener("agentguard:session-expired", handleExpiredSession);
+  }, []);
+
+  useEffect(() => {
     if (!localStorage.getItem("agentguard_token")) {
       setUser(null);
       setLoading(false);

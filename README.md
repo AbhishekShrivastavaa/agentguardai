@@ -4,6 +4,8 @@ AgentGuard AI is an academic demonstration of an inline security gateway for AI 
 
 The current prototype demonstrates a focused set of controls using synthetic data. It is not a guarantee against every attack and is not a production security certification.
 
+> **Workspace note:** Sign-in protects access to the demo, but events, policies, inventory, and gateway settings currently use one shared database-wide workspace. Do not use this deployment with multiple people or private data.
+
 ## Inspection pipeline
 
 1. **Normalize:** compatibility-normalize Unicode, remove invisible formatting characters, and map a small set of common Greek/Cyrillic lookalikes.
@@ -27,6 +29,8 @@ The gateway also scans model output for sensitive values. Tool decisions do not 
 Demo inventory on the dashboard is explicitly labeled as sample data. The global map is illustrative and does not represent request geolocation.
 
 ## Local setup
+
+For a step-by-step first run, feature walkthrough, compatible-client example, and troubleshooting guide, see [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
 Prerequisites: Python 3.11+, Node.js 20+, and npm.
 
