@@ -1113,13 +1113,13 @@ body{background:#f3f4f1;color:#27312d}
 .chat-header>div strong{color:#f1f5f3}
 .chat-header>div small{color:#c2d0c8}
 .model-pill{border-color:#3c6258;background:#18312d;color:#a9e2ce}
-.message-author{color:#4b554e}
-.message-body>p{color:#344039}
-.blocked-message .message-body>p{color:#a84940}
-.model-caption{color:#68746c}
+.message-author{color:#e5ecea}
+.message-body>p{color:#d6e2e4}
+.blocked-message .message-body>p{color:#ff9bab}
+.model-caption{color:#9aadb3}
 .typing-dots i{background:#52745a}
-.chat-compose textarea{color:#27312d}
-.chat-compose textarea::placeholder{color:#68746c}
+.chat-compose textarea{min-height:48px;color:#f1f7f7;caret-color:#65dfca;font-size:14px;line-height:1.6}
+.chat-compose textarea::placeholder{color:#a7b8bd;opacity:1}
 .compose-controls{color:#667269}
 .ai-mode>span:last-child{color:#4d5a51}
 @media(max-width:980px){.ops-main-grid{grid-template-columns:minmax(0,1.4fr) minmax(220px,.8fr)}}
