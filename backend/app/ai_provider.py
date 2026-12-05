@@ -85,7 +85,17 @@ async def generate_ai_response(
         return result
     try:
         data = result["data"]
-        answer = data["choices"][0]["message"]["content"] or ""
+        answer = data["choices"][0]["message"].get("content") or ""
+        # OpenAI-compatible models may return typed text parts instead of a string.
+        if isinstance(answer, list):
+            answer = "".join(
+                part.get("text", "") if isinstance(part, dict) else str(part)
+                for part in answer
+            )
+        elif isinstance(answer, dict):
+            answer = answer.get("text", "")
+        if not isinstance(answer, str):
+            answer = str(answer)
         return {
             "success": True,
             "model": data.get("model", GROQ_MODEL),

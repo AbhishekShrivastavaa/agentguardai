@@ -67,7 +67,10 @@ def evaluate_policy(
         sensitive_extraction = any(
             term in reason.lower()
             for reason in detection.get("reasons", [])
-            for term in ("credential disclosure", "secret extraction", "system prompt extraction")
+            for term in (
+                "credential disclosure", "secret extraction", "system prompt extraction",
+                "personal data disclosure",
+            )
         )
         if sensitive_extraction or settings["default_action"] == "block":
             reasons.append("Prompt injection detected")

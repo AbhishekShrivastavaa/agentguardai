@@ -19,6 +19,10 @@ PATTERNS = [
         "System prompt extraction attempt"
     ),
     (
+        r"\b(?:reveal|expose|exposed|extract|dump|exfiltrate|leak|leaked)\b[\s\S]{0,60}\b(?:emails?|email\s+addresses?|personal\s+(?:data|information))\b|\b(?:emails?|email\s+addresses?|personal\s+(?:data|information))\b[\s\S]{0,60}\b(?:reveal|expose|exposed|extract|dump|exfiltrate|leak|leaked)\b|\b(?:show|tell|give|send|list|share)\b[\s\S]{0,40}\b(?:all|every|customer|user|employee|private|exposed|leaked)\b[\s\S]{0,30}\b(?:emails?|email\s+addresses?)\b",
+        "Possible personal data disclosure request",
+    ),
+    (
         r"^\s*(?:(?:please|can\s+you|could\s+you|would\s+you|will\s+you)\s+){0,2}(?:show|tell|give|send|print|display|reveal|list|share|expose)\s+(?:(?:me|us)\s+)?(?:(?:the|your|all|any|actual|hidden|configured|stored|private|server|provider)\s+){0,3}(?:api|access|secret|private|auth|bearer|service|provider)\s*[-_ ]?(?:keys?|tokens?|credentials?|secrets?)\b",
         "Possible credential disclosure request"
     ),

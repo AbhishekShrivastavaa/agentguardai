@@ -241,6 +241,18 @@ export default function Playground() {
                   </div>
                 )}
 
+                {result.status === "OUTPUT_BLOCKED" && (
+                  <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
+                    The model response was withheld because it matched a security rule.
+                  </div>
+                )}
+
+                {useAI && !result.ai_response && !blocked && result.status !== "OUTPUT_BLOCKED" && (
+                  <div className="rounded-xl border border-slate-700 bg-slate-950 p-4 text-sm text-slate-400">
+                    The model returned no displayable text. Try again or check the provider response.
+                  </div>
+                )}
+
                 {result.output_scan && (
                   <div>
                     <p className="mb-2 font-semibold">Output Scan</p>
