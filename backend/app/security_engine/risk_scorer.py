@@ -12,6 +12,10 @@ def calculate_risk(detection: dict, pii: dict | None = None) -> dict:
         score = 82 if rule_matches else 58
         if rule_matches and detection.get("model_label") == "attack":
             score = min(95, score + 8)
+    elif detection.get("ml_suspected") or detection.get("model_label") == "attack":
+        # Keep the classifier's warning in the risk score while leaving
+        # confirmed injection rules responsible for hard blocking.
+        score = 58
 
     pii_types = set((pii or {}).get("types", []))
     if pii_types:

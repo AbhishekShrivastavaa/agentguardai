@@ -55,11 +55,11 @@ def detect_prompt_injection(prompt: str) -> dict:
         if any(re.search(pattern, candidate, re.IGNORECASE) for candidate in candidates):
             matches.append(reason)
 
-    model = classify_prompt(decoded if decoded != prompt else prompt)
-    if model["label"] == "attack":
-        matches.append("ML model detected a likely prompt attack")
-
     reasons = list(dict.fromkeys(matches))
+    # Treat the learned classifier as a supporting signal, not a standalone
+    # reason to block a request. Benign text containing an email address can
+    # look unusual to the small training set.
+    model = classify_prompt(decoded if decoded != prompt else prompt)
     return {
         "detected": bool(reasons),
         "reasons": reasons,
@@ -67,4 +67,5 @@ def detect_prompt_injection(prompt: str) -> dict:
         "model_probability": model["attack_probability"],
         "model_threshold": model["threshold"],
         "model_available": model["available"],
+        "ml_suspected": model["label"] == "attack",
     }
