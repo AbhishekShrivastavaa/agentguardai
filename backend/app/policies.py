@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.auth import get_current_user
-from app.models import SecurityPolicy
+from app.models import GatewayConfiguration, SecurityPolicy
 from app.gateway_config import get_gateway_config
 from app.security_engine.normalizer import normalize_text
 
@@ -250,6 +250,16 @@ def delete_policy(
     return {"message": "Policy deleted", "id": policy_id}
 def get_pii_action(db: Session) -> str:
     """Return the configured action for detected PII."""
+    # Prefer the explicit DLP setting. Older saved configurations may not
+    # include it, so continue honoring the legacy policy named "pii".
+    config = db.query(GatewayConfiguration).filter(
+        GatewayConfiguration.key == "active"
+    ).first()
+    if config and isinstance(config.value, dict) and config.value.get("pii_action") in {
+        "redact", "block", "flag", "allow",
+    }:
+        return config.value["pii_action"]
+
     policy = (
         db.query(SecurityPolicy)
         .filter(

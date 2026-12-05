@@ -15,6 +15,7 @@ router = APIRouter(prefix="/gateway/policy-config", tags=["Policy Studio"])
 DEFAULT_GATEWAY_CONFIG = {
     "strictness": "balanced",
     "risk_threshold": 70,
+    "pii_action": "redact",
     "dlp_detectors": {
         "EMAIL": True,
         "PHONE": True,
@@ -57,6 +58,7 @@ class CustomRule(BaseModel):
 class GatewayConfigUpdate(BaseModel):
     strictness: Literal["balanced", "strict", "demo"] = "balanced"
     risk_threshold: int = Field(default=70, ge=0, le=100)
+    pii_action: Literal["redact", "block", "flag", "allow"] = "redact"
     dlp_detectors: dict[str, bool]
     tool_allowlist: list[str] = Field(default_factory=list, max_length=100)
     custom_rules: list[CustomRule] = Field(default_factory=list, max_length=20)
